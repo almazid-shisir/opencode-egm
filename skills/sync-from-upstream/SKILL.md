@@ -143,7 +143,7 @@ sync: update vendored EGM content to upstream <short-sha>
 <one line per notable upstream change included>
 ```
 
-Never commit `node_modules/` or `dist/` (both gitignored). Push the branch
+Never commit `node_modules/` (gitignored). `dist/` **is** committed prebuilt on purpose, so git-installed copies work without a TypeScript toolchain — rebuild it (`npm run build`) in the same commit whenever `index.ts` or `bundle/` changes. Push the branch
 and open a PR against this repository (or, when contributing upstream, a PR
 that adds/updates the adapter under `adapters/opencode/` in
 google/elephant-goldfish-model, referencing the upstream tracker issues).

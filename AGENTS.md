@@ -32,4 +32,4 @@ and commit conventions. Do not invent a different sync method.
 npm run validate && npm run build && npm test
 ```
 
-Never commit `node_modules/` or `dist/`.
+Never commit `node_modules/`. `dist/` is committed prebuilt (git installs run no build toolchain) — rebuild it in the same commit when `index.ts` or `bundle/` changes.
