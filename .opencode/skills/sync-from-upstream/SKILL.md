@@ -124,7 +124,7 @@ Do not regress these fixes (they were real published-package bugs):
 ```sh
 npm install --ignore-scripts   # only if dependencies/lockfile changed
 npm run validate               # bundle hygiene (step 4's gate)
-npm run build                  # typecheck + bundle copy into dist/
+npx tsc -p tsconfig.json && rm -rf dist/bundle && cp -r bundle dist/bundle  # typecheck + bundle copy into dist/
 npm test                       # registration harness: agents/commands/skills
 ```
 
@@ -143,7 +143,7 @@ sync: update vendored EGM content to upstream <short-sha>
 <one line per notable upstream change included>
 ```
 
-Never commit `node_modules/` (gitignored). `dist/` **is** committed prebuilt on purpose, so git-installed copies work without a TypeScript toolchain — rebuild it (`npm run build`) in the same commit whenever `index.ts` or `bundle/` changes. Keep **no `prepare` script** in `package.json`: OpenCode's git-dependency preparation fails when a prepare script exists, and the committed `dist/` makes it unnecessary. Push the branch
+Never commit `node_modules/` (gitignored). `dist/` **is** committed prebuilt on purpose, so git-installed copies work without a TypeScript toolchain — rebuild it (`npx tsc -p tsconfig.json && rm -rf dist/bundle && cp -r bundle dist/bundle`) in the same commit whenever `index.ts` or `bundle/` changes. Keep **no `prepare`, `build`, or `prepublishOnly` scripts** in `package.json`: OpenCode's git-dependency preparation runs build scripts through a broken spawn in opencode 2.4.5 (verified: packages declaring them fail `github:` installs with “git dep preparation failed”, packages without them install fine), and the committed `dist/` makes them unnecessary. Push the branch
 and open a PR against this repository (or, when contributing upstream, a PR
 that adds/updates the adapter under `adapters/opencode/` in
 google/elephant-goldfish-model, referencing the upstream tracker issues).

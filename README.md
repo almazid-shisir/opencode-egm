@@ -109,9 +109,15 @@ Requirements: Node.js 24+ and OpenCode V2 with a configured model provider.
 ```sh
 npm install
 npm run validate   # bundle hygiene: no foreign-host wording, frontmatter, references
-npm run build      # typecheck + copy bundle/ into dist/
+npx tsc -p tsconfig.json && rm -rf dist/bundle && cp -r bundle dist/bundle  # build dist/
 npm test           # registration smoke harness (agents / commands / skills)
 ```
+
+Note: `dist/` is committed prebuilt and `package.json` intentionally has **no
+`build`/`prepare` scripts** — OpenCode's git-dependency preparation fails when
+a package declares them, while the committed `dist/` makes them unnecessary.
+Rebuild `dist/` with the `tsc` command above in the same commit whenever
+`index.ts` or `bundle/` changes.
 
 Expected registration: 12 agents (1 primary `egm` + 11 subagents), 8 commands,
 8 skills. A full review spawns several subagents and costs real tokens — use a
