@@ -1,5 +1,5 @@
 {
-  "name": "@almazid-shisir/opencode-egm",
+  "name": "opencode-egm",
   "version": "0.3.0",
   "description": "OpenCode V2 plugin for the Elephant-Goldfish Model (EGM): spec-driven design and fresh-context Goldfish reviews for AI coding agents.",
   "keywords": [
